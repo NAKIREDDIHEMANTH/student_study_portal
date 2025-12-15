@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+
+  {% if not todo_done %}
+  <table class="table table-striped table-bordered table-hover table-dark">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for todo in todo %}
+      <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+
+        <td>{{ todo.title }}</td>
+
+        <!-- 🔧 MODIFICATION #1 (CLEAN LINK STRUCTURE) -->
+        <td>
+          <a href="{% url 'update-todo' todo.id %}" class="text-light text-decoration-none">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox"
+                     {% if todo.is_finished %}checked{% endif %}>
+              <label class="form-check-label">
+                Mark as Completed
+              </label>
+            </div>
+          </a>
+        </td>
+
+        <td class="text-center">
+          <a href="{% url 'delete-todo' todo.id %}" class="text-danger">
+            <i class="fa fa-trash fa-2x"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% else %}
+    <h4 class="text-center text-success">
+      All tasks are completed 🎉 Create more!
+    </h4>
+  {% endif %}
+
+</div>
+
+<br><br>
+
+<!-- 🔧 MODIFICATION #2 (CSRF FIX IS HERE) -->
+<div class="container">
+  <form method="POST">
+    {% csrf_token %}   <!-- ⭐ ADD THIS LINE -->
+
+    <fieldset class="form-group">
+      <legend class="border-bottom mb-4">Create To Do</legend>
+    </fieldset>
+
+    {{ form }}
+
+    <div class="form-group mt-3">
+      <button class="btn btn-outline-info" type="submit">
+        Create
+      </button>
+    </div>
+  </form>
+</div>
+
+{% endblock content %}

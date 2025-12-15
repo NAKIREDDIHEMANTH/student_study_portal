@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% block content %}
+<section class="text-center container">
+  <h2>Search articles in wikipedia</h2>
+  <p>just enter the search query to obtain the results</p><b>Enter without any space</b>
+  <form action="" method="POST">
+    {% csrf_token %}
+    {{form}}
+    <input
+      type="text"
+      name="title"
+      class="form-control mb-3"
+      placeholder="Enter Wikipedia search text"
+      required
+    >
+    <input class="btn btn-danger" type="submit" value="Submit">
+
+  </form><br>
+  <div class="container">
+    <div class="content-section p-0 mt-5">
+      <a href="" class="p-0 m-0" target="_blank">
+        <div class="custom-header">
+          <h2>{{title}}</h2>{{title}}
+          <h6>{{link}}</h6>
+        </div>
+      </a>
+      <hr class="p-0 m-0">
+      <p class="description m-5 p-5">
+        {{details}}
+      </p>
+      <hr>
+    </div>
+  </div>
+
+</section>
+{% endblock content %}
+</body>
+</html>
